@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<div class="card" style="max-width:420px;margin:auto">
+  <h1>Entrar</h1>
+  <form method="post" action="/login">
+    <label>E-mail</label><input type="email" name="email" value="<%= email %>" required>
+    <label>Senha</label><input type="password" name="senha" required>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <p>Ainda não tem conta? <a href="/cadastro/cliente">Sou cliente</a> · <a href="/cadastro/agente">Sou agente (empresa/banco)</a></p>
+</div>
+<%- include('partials/footer') %>

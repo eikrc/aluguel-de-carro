@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<h1><%= usuario.perfil === 'cliente' ? 'Meus pedidos' : 'Pedidos' %></h1>
+<form method="get" action="/pedidos" style="display:flex;gap:8px;max-width:420px">
+  <select name="status">
+    <option value="">Todos os status</option>
+    <% STATUS.forEach((s) => { %><option <%= s === statusAtual ? 'selected' : '' %>><%= s %></option><% }) %>
+  </select>
+  <button class="btn" type="submit">Filtrar</button>
+</form>
+<div class="tabela"><table>
+  <tr><th>Criado em</th><th>Cliente</th><th>Automóvel</th><th>Período</th><th>Status</th><th></th></tr>
+  <% pedidos.forEach((p) => { %>
+    <tr>
+      <td><%= dataHora(p.dataCriacao) %></td>
+      <td><%= p.cliente ? p.cliente.nome : '—' %></td>
+      <td><%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo : '—' %></td>
+      <td><%= data(p.dataInicio) %> a <%= data(p.dataFim) %></td>
+      <td><span class="tag <%= p.status.replace(/ /g, '-') %>"><%= p.status %></span></td>
+      <td><a href="/pedidos/<%= p._id %>">Abrir</a></td>
+    </tr>
+  <% }) %>
+  <% if (!pedidos.length) { %><tr><td colspan="6">Nenhum pedido encontrado.</td></tr><% } %>
+</table></div>
+<%- include('../partials/footer') %>

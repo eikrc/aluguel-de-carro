@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<h1>Automóveis</h1>
+<% if (usuario.perfil === 'agente') { %><a class="btn verde" href="/automoveis/novo">+ Novo automóvel</a><% } %>
+<div class="tabela"><table>
+  <tr><th>Marca/Modelo</th><th>Ano</th><th>Placa</th><th>Identificador</th><th>Proprietário</th><th></th></tr>
+  <% automoveis.forEach((a) => { %>
+    <tr>
+      <td><%= a.marca %> <%= a.modelo %></td><td><%= a.ano %></td><td><%= a.placa %></td><td><%= a.identificador %></td>
+      <td><% if (a.proprietario) { %><%= a.proprietarioModel === 'Cliente' ? 'Cliente' : a.proprietario.tipo %>: <%= a.proprietario.nome %><% } %></td>
+      <td><% if (usuario.perfil === 'agente') { %>
+        <a href="/automoveis/<%= a._id %>/editar">Editar</a>
+        <form class="inline" method="post" action="/automoveis/<%= a._id %>/excluir" onsubmit="return confirm('Excluir automóvel?')"><button class="btn vermelho" type="submit">Excluir</button></form>
+      <% } %></td>
+    </tr>
+  <% }) %>
+  <% if (!automoveis.length) { %><tr><td colspan="6">Nenhum automóvel cadastrado.</td></tr><% } %>
+</table></div>
+<%- include('../partials/footer') %>

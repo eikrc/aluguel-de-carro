@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<h1>Agentes</h1>
+<div class="tabela"><table>
+  <tr><th>Nome</th><th>Tipo</th><th>CNPJ</th><th>Endereço</th><th></th></tr>
+  <% agentes.forEach((a) => { %>
+    <tr><td><%= a.nome %></td><td><%= a.tipo %></td><td><%= a.cnpj %></td><td><%= a.endereco %></td>
+      <td><% if (String(a._id) === usuario.agenteId) { %>
+        <a href="/agentes/<%= a._id %>/editar">Editar</a>
+        <form class="inline" method="post" action="/agentes/<%= a._id %>/excluir" onsubmit="return confirm('Excluir seu cadastro?')"><button class="btn vermelho" type="submit">Excluir</button></form>
+      <% } %></td></tr>
+  <% }) %>
+</table></div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1>Editar cliente</h1>
+  <form method="post" action="/clientes/<%= id %>">
+    <%- include('../partials/campos-cliente') %>
+    <button class="btn verde" type="submit">Salvar</button> <a class="btn cinza" href="/clientes/<%= id %>">Cancelar</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

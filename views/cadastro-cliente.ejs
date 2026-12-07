@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<div class="card">
+  <h1>Cadastro de cliente</h1>
+  <form method="post" action="/cadastro/cliente">
+    <div class="linha">
+      <div><label>E-mail (será o login)</label><input type="email" name="email" value="<%= dados.email || '' %>" required></div>
+      <div><label>Senha (mín. 6)</label><input type="password" name="senha" minlength="6" required></div>
+    </div>
+    <%- include('partials/campos-cliente') %>
+    <button class="btn verde" type="submit">Cadastrar</button> <a class="btn cinza" href="/login">Voltar</a>
+  </form>
+</div>
+<%- include('partials/footer') %>

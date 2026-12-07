@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<h1>Clientes</h1>
+<div class="tabela"><table>
+  <tr><th>Nome</th><th>CPF</th><th>Profissão</th><th></th></tr>
+  <% clientes.forEach((c) => { %>
+    <tr><td><%= c.nome %></td><td><%= c.cpf %></td><td><%= c.profissao %></td><td><a href="/clientes/<%= c._id %>">Ver</a></td></tr>
+  <% }) %>
+  <% if (!clientes.length) { %><tr><td colspan="4">Nenhum cliente.</td></tr><% } %>
+</table></div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1><%= titulo %></h1>
+  <p>Pedido de <strong><%= pedido.cliente.nome %></strong> — <%= pedido.automovel.marca %> <%= pedido.automovel.modelo %></p>
+  <form method="post" action="<%= acao %>">
+    <div class="linha">
+      <div><label>Valor financiado (R$)</label><input name="valorFinanciado" type="number" step="0.01" min="0.01" value="<%= dados.valorFinanciado || '' %>" required></div>
+      <div><label>Prazo (meses)</label><input name="prazoMeses" type="number" min="1" value="<%= dados.prazoMeses || '' %>" required></div>
+    </div>
+    <label>Situação do crédito</label>
+    <select name="situacao"><% ['Ativo', 'Quitado', 'Cancelado'].forEach((s) => { %><option <%= (dados.situacao || 'Ativo') === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+    <button class="btn verde" type="submit">Salvar</button> <a class="btn cinza" href="/pedidos/<%= pedido._id %>">Cancelar</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1><%= titulo %></h1>
+  <form method="post" action="<%= acao %>">
+    <label>Automóvel</label>
+    <select name="automovel" required>
+      <option value="">Selecione</option>
+      <% automoveis.forEach((a) => { %>
+        <option value="<%= a._id %>" <%= String(dados.automovel) === String(a._id) ? 'selected' : '' %>><%= a.marca %> <%= a.modelo %> (<%= a.ano %>) — <%= a.placa %></option>
+      <% }) %>
+    </select>
+    <div class="linha">
+      <div><label>Data de início</label><input type="date" name="dataInicio" value="<%= paraInput(dados.dataInicio) %>" required></div>
+      <div><label>Data de fim</label><input type="date" name="dataFim" value="<%= paraInput(dados.dataFim) %>" required></div>
+    </div>
+    <button class="btn verde" type="submit">Salvar</button> <a class="btn cinza" href="/pedidos">Cancelar</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

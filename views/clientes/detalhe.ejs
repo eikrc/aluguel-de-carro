@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1><%= cliente.nome %></h1>
+  <p><strong>CPF:</strong> <%= cliente.cpf %> · <strong>RG:</strong> <%= cliente.rg %></p>
+  <p><strong>Endereço:</strong> <%= cliente.endereco %></p>
+  <p><strong>Profissão:</strong> <%= cliente.profissao %></p>
+  <h3>Vínculos e rendimentos</h3>
+  <% if (cliente.vinculos.length) { %>
+    <table><tr><th>Entidade</th><th>Rendimento</th></tr>
+      <% cliente.vinculos.forEach((v) => { %><tr><td><%= v.entidade %></td><td><%= moeda(v.rendimento) %></td></tr><% }) %>
+    </table>
+  <% } else { %><p>Nenhum vínculo informado.</p><% } %>
+  <a class="btn" href="/clientes/<%= cliente._id %>/editar">Editar</a>
+  <form class="inline" method="post" action="/clientes/<%= cliente._id %>/excluir" onsubmit="return confirm('Excluir este cliente e seus pedidos?')">
+    <button class="btn vermelho" type="submit">Excluir</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

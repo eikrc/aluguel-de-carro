@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1>Pedido <span class="tag <%= pedido.status.replace(/ /g, '-') %>"><%= pedido.status %></span></h1>
+  <p><strong>Cliente:</strong> <%= pedido.cliente.nome %></p>
+  <p><strong>Automóvel:</strong> <%= pedido.automovel.marca %> <%= pedido.automovel.modelo %> (<%= pedido.automovel.ano %>) — placa <%= pedido.automovel.placa %></p>
+  <p><strong>Período:</strong> <%= data(pedido.dataInicio) %> a <%= data(pedido.dataFim) %></p>
+  <p><strong>Criado em:</strong> <%= dataHora(pedido.dataCriacao) %></p>
+  <p><strong>Agente responsável:</strong> <%= pedido.agente ? pedido.agente.nome : 'ainda não definido' %></p>
+
+  <% if (usuario.perfil === 'cliente') { %>
+    <% if (pedido.status === 'Em análise') { %><a class="btn" href="/pedidos/<%= pedido._id %>/editar">Editar</a><% } %>
+    <% if (['Em análise', 'Aprovado'].includes(pedido.status)) { %>
+      <form class="inline" method="post" action="/pedidos/<%= pedido._id %>/cancelar" onsubmit="return confirm('Cancelar este pedido?')"><button class="btn vermelho" type="submit">Cancelar pedido</button></form>
+    <% } %>
+  <% } %>
+</div>
+
+<% if (pedido.avaliacao) { %>
+<div class="card">
+  <h2>Avaliação financeira</h2>
+  <p><strong>Agente:</strong> <%= pedido.avaliacao.agente.nome %> (<%= pedido.avaliacao.agente.tipo %>)</p>
+  <p><strong>Data:</strong> <%= dataHora(pedido.avaliacao.data) %></p>
+  <p><strong>Parecer:</strong> <%= pedido.avaliacao.parecer %></p>
+  <p><strong>Observação:</strong> <%= pedido.avaliacao.observacao %></p>
+</div>
+<% } %>
+
+<% if (usuario.perfil === 'agente' && pedido.status === 'Em análise') { %>
+<div class="card">
+  <h2>Registrar avaliação financeira</h2>
+  <form method="post" action="/pedidos/<%= pedido._id %>/avaliar">
+    <label>Parecer</label>
+    <select name="parecer" required><option value="">Selecione</option><option>Aprovado</option><option>Reprovado</option></select>
+    <label>Observação / justificativa</label><textarea name="observacao" rows="3" required></textarea>
+    <button class="btn verde" type="submit">Registrar</button>
+  </form>
+</div>
+<% } %>
+
+<% if (usuario.perfil === 'agente' && pedido.status === 'Aprovado' && pedido.agente && String(pedido.agente._id) === usuario.agenteId) { %>
+<div class="card">
+  <form method="post" action="/pedidos/<%= pedido._id %>/executar"><button class="btn verde" type="submit">Colocar contrato em execução</button></form>
+</div>
+<% } %>
+
+<% if (contrato) { %>
+<div class="card">
+  <h2>Contrato de crédito</h2>
+  <p><strong>Banco:</strong> <%= contrato.banco.nome %></p>
+  <p><strong>Valor financiado:</strong> <%= moeda(contrato.valorFinanciado) %> · <strong>Prazo:</strong> <%= contrato.prazoMeses %> meses</p>
+  <p><strong>Situação:</strong> <span class="tag <%= contrato.situacao %>"><%= contrato.situacao %></span></p>
+  <% if (usuario.agenteId && String(contrato.banco._id) === usuario.agenteId) { %>
+    <a class="btn" href="/contratos/<%= contrato._id %>/editar">Editar contrato</a>
+    <form class="inline" method="post" action="/contratos/<%= contrato._id %>/excluir" onsubmit="return confirm('Excluir contrato?')"><button class="btn vermelho" type="submit">Excluir contrato</button></form>
+  <% } %>
+</div>
+<% } else if (usuario.tipoAgente === 'Banco' && ['Aprovado', 'Contrato em execução'].includes(pedido.status)) { %>
+<div class="card"><a class="btn" href="/pedidos/<%= pedido._id %>/contrato/novo">Criar contrato de crédito</a></div>
+<% } %>
+
+<a class="btn cinza" href="/pedidos">Voltar</a>
+<%- include('../partials/footer') %>

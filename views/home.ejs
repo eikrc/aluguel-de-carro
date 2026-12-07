@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="card">
+  <h1>Olá, <%= usuario.nome %>!</h1>
+  <% if (usuario.perfil === 'cliente') { %>
+    <p>Como <strong>cliente</strong>, você pode criar pedidos de aluguel, acompanhar o status e cancelar seus pedidos.</p>
+    <a class="btn" href="/pedidos/novo">Novo pedido</a> <a class="btn" href="/pedidos">Meus pedidos</a> <a class="btn cinza" href="/automoveis">Ver automóveis</a>
+  <% } else { %>
+    <p>Como <strong>agente (<%= usuario.tipoAgente %>)</strong>, você analisa pedidos, cadastra automóveis<%= usuario.tipoAgente === 'Banco' ? ' e concede contratos de crédito' : '' %>.</p>
+    <a class="btn" href="/pedidos?status=Em análise">Pedidos pendentes</a> <a class="btn" href="/automoveis/novo">Novo automóvel</a> <a class="btn cinza" href="/clientes">Clientes</a>
+  <% } %>
+</div>
+<%- include('partials/footer') %>
