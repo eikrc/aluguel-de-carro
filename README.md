@@ -34,7 +34,7 @@
 ---
 
 ## 🔗 Links Úteis
-* 🌐 **Demo Online:** _preencher com o link do Render após o deploy_ (ver [`docs/DEPLOY.md`](docs/DEPLOY.md))
+* 🌐 **Demo Online:** [_preencher com o link do Render após o deploy_](https://aluguel-de-carro.onrender.com/) (ver [`docs/DEPLOY.md`](docs/DEPLOY.md))
 * 📖 **Documentação técnica:** [`docs/DOCUMENTACAO.md`](docs/DOCUMENTACAO.md)
 * ✅ **Requisitos × implementação:** [`docs/REVISAO.md`](docs/REVISAO.md)
 * 📐 **Modelos UML:** [`docs/uml/`](docs/uml/)
